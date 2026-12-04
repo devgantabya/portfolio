@@ -90,7 +90,7 @@ const Skills = () => {
       className="bg-[#030303] py-16 sm:py-20 md:py-24 relative overflow-hidden"
     >
       {/* Enhanced background effects */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-500/10 blur-[150px] rounded-full pointer-events-none animate-pulse" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#f6a30e]/10 blur-[150px] rounded-full pointer-events-none animate-pulse" />
       <div className="absolute top-20 right-20 w-[300px] h-[300px] bg-purple-500/5 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
@@ -103,8 +103,8 @@ const Skills = () => {
               viewport={{ once: true }}
               className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6"
             >
-              <span className="h-px w-8 md:w-12 bg-gradient-to-r from-amber-500 to-transparent" />
-              <span className="uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] md:text-[10px] font-bold text-amber-500">
+              <span className="h-px w-8 md:w-12 bg-gradient-to-r from-[#f6a30e] to-transparent" />
+              <span className="uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] md:text-[10px] font-bold text-[#f6a30e]">
                 Expertise
               </span>
             </motion.div>
@@ -119,17 +119,6 @@ const Skills = () => {
               <span className="text-gradient bg-gradient-to-r from-zinc-500 to-zinc-700 bg-clip-text text-transparent italic font-serif">ARSENAL.</span>
             </motion.h2>
           </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-zinc-500 text-xs md:text-sm max-w-xs leading-relaxed font-light"
-          >
-            A curated selection of technologies I use to build{" "}
-            <span className="text-amber-500">scalable, high-performance</span>{" "}
-            digital products.
-          </motion.p>
         </div>
 
         {/* Category Filter */}
@@ -146,8 +135,8 @@ const Skills = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-3 sm:px-4 md:px-6 py-2 md:py-2.5 rounded-lg md:rounded-xl text-[9px] md:text-[10px] uppercase tracking-[0.25em] md:tracking-[0.3em] font-bold transition-all duration-300 ${
                   activeCategory === cat
-                    ? "bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-[0_0_20px_rgba(245,158,11,0.4)]"
-                    : "text-zinc-500 hover:text-white hover:bg-white/5"
+                    ? "bg-gradient-to-r from-[#f6a30e] to-[#f6a30e] text-black shadow-[0_0_20px_rgba(245,158,11,0.4)]"
+                    : "text-zinc-500 md:hover:text-white md:hover:bg-white/5"
                 }`}
               >
                 {cat}
@@ -170,35 +159,19 @@ const Skills = () => {
               <motion.div
                 key={skill.name}
                 variants={itemVariants}
-                whileHover={{
-                  y: -8,
-                  scale: 1.05,
-                  boxShadow: "0 20px 40px rgba(245, 158, 11, 0.15)",
-                }}
-                className="group relative flex flex-col justify-center items-center py-4 md:py-5 lg:py-5 px-2 md:px-3 lg:px-4 rounded-xl md:rounded-2xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent backdrop-blur-sm transition-all duration-500 cursor-pointer overflow-hidden"
+                className="group relative flex flex-col justify-center items-center py-4 md:py-5 lg:py-5 px-2 md:px-3 lg:px-4 rounded-xl md:rounded-2xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent backdrop-blur-sm transition-colors duration-300 cursor-pointer overflow-hidden"
               >
-                {/* Animated gradient background on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/0 via-orange-500/0 to-amber-500/0 group-hover:from-amber-500/10 group-hover:via-orange-500/5 group-hover:to-amber-500/10 transition-all duration-500 rounded-2xl" />
-                
-                {/* Shimmer effect */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                </div>
-
                 {/* Skill Icon */}
                 <div 
-                  className="text-zinc-600 group-hover:scale-110 transition-all duration-300 mb-2 md:mb-2.5 z-10"
+                  className="text-zinc-600 transition-colors duration-300 mb-2 md:mb-2.5 z-10"
                   style={{ color: skill.color }}
                 >
                   {skill.icon}
                 </div>
 
-                <p className="text-zinc-400 group-hover:text-white font-bold text-[8px] md:text-[9px] lg:text-[9px] uppercase tracking-[0.15em] md:tracking-[0.2em] z-10 transition-all duration-300 text-center leading-tight">
+                <p className="text-zinc-400 md:group-hover:text-white font-bold text-[8px] md:text-[9px] lg:text-[9px] uppercase tracking-[0.15em] md:tracking-[0.2em] z-10 transition-colors duration-300 text-center leading-tight">
                   {skill.name}
                 </p>
-
-                {/* Corner accent */}
-                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-500/0 group-hover:from-amber-500/10 to-transparent transition-all duration-500 rounded-br-2xl" />
               </motion.div>
             ))}
           </motion.div>

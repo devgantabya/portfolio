@@ -76,7 +76,7 @@ const ProjectsPage = () => {
     <div className="bg-[#030303] min-h-screen">
       {/* Background Effects */}
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-amber-500/10 blur-[150px] rounded-full animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#f6a30e]/10 blur-[150px] rounded-full animate-pulse" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-500/5 blur-[120px] rounded-full" />
       </div>
 
@@ -90,9 +90,9 @@ const ProjectsPage = () => {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-zinc-400 hover:text-amber-500 transition-colors group"
+              className="inline-flex items-center gap-2 text-zinc-400 md:hover:text-[#f6a30e] transition-colors group"
             >
-              <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
+              <FaArrowLeft className="md:group-hover:-translate-x-1 transition-transform" />
               <span className="text-sm font-semibold">Back to Home</span>
             </Link>
           </motion.div>
@@ -105,8 +105,8 @@ const ProjectsPage = () => {
                 animate={{ opacity: 1, x: 0 }}
                 className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6"
               >
-                <span className="h-px w-8 md:w-12 bg-gradient-to-r from-amber-500 to-transparent" />
-                <span className="uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] md:text-[10px] font-bold text-amber-500">
+                <span className="h-px w-8 md:w-12 bg-gradient-to-r from-[#f6a30e] to-transparent" />
+                <span className="uppercase tracking-[0.3em] md:tracking-[0.4em] text-[9px] md:text-[10px] font-bold text-[#f6a30e]">
                   Portfolio
                 </span>
               </motion.div>
@@ -134,13 +134,13 @@ const ProjectsPage = () => {
                   onClick={() => setActiveCategory(cat)}
                   className={`relative text-[9px] md:text-[10px] uppercase tracking-[0.25em] md:tracking-[0.3em] font-bold transition-all pb-2 ${
                     activeCategory === cat
-                      ? "text-amber-500"
+                      ? "text-[#f6a30e]"
                       : "text-zinc-600 hover:text-zinc-300"
                   }`}
                 >
                   {cat}
                   <span
-                    className={`absolute -bottom-0 left-0 h-[2px] bg-amber-500 transition-all duration-300 ${
+                    className={`absolute -bottom-0 left-0 h-[2px] bg-[#f6a30e] transition-all duration-300 ${
                       activeCategory === cat ? "w-full" : "w-0"
                     }`}
                   />
@@ -163,12 +163,12 @@ const ProjectsPage = () => {
                   className="group flex flex-col"
                 >
                   {/* Image Container */}
-                  <div className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden border-2 border-white/5 bg-gradient-to-br from-zinc-900 to-black mb-4 md:mb-6 group-hover:border-amber-500/30 transition-all duration-500 shadow-xl">
+                  <div className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden border-2 border-white/5 bg-gradient-to-br from-zinc-900 to-black mb-4 md:mb-6 transition-colors duration-500 shadow-xl">
                     <div className="w-full h-[240px] md:h-[280px] bg-zinc-900 flex items-center justify-center">
                       <img
                         src={project.image}
                         alt={project.name}
-                        className="w-full h-full object-contain transition-all duration-700 group-hover:scale-105"
+                        className="w-full h-full object-contain transition-all duration-500"
                       />
                     </div>
 
@@ -177,31 +177,27 @@ const ProjectsPage = () => {
 
                     {/* Action Buttons */}
                     <div className="absolute inset-0 flex items-center justify-center gap-3 md:gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                      <motion.a
+                      <a
                         href={project.live}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-3 md:p-4 bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl text-black hover:from-amber-400 hover:to-orange-400 transition-all shadow-lg hover:shadow-[0_0_30px_rgba(245,158,11,0.6)] z-10"
-                        whileHover={{ scale: 1.15, rotate: 5 }}
-                        whileTap={{ scale: 0.95 }}
+                        className="p-3 md:p-4 bg-gradient-to-r from-[#f6a30e] to-[#f6a30e] rounded-xl text-black hover:from-[#f6a30e] hover:to-[#f6a30e] transition-colors z-10"
                       >
                         <FaExternalLinkAlt size={18} />
-                      </motion.a>
-                      <motion.a
+                      </a>
+                      <a
                         href={project.frontend}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-3 md:p-4 glass-effect rounded-xl text-white border-2 border-white/20 hover:bg-white/10 hover:border-white/40 transition-all z-10"
-                        whileHover={{ scale: 1.15, rotate: -5 }}
-                        whileTap={{ scale: 0.95 }}
+                        className="p-3 md:p-4 backdrop-blur-md bg-white/10 rounded-xl text-white border-2 border-white/20 hover:bg-white/20 transition-colors z-10"
                       >
                         <FaGithub size={18} />
-                      </motion.a>
+                      </a>
                     </div>
 
                     {/* Category Badge */}
-                    <div className="absolute top-3 right-3 md:top-4 md:right-4 glass-effect px-3 py-1.5 md:px-4 md:py-2 rounded-lg md:rounded-xl border border-amber-500/30 z-10">
-                      <span className="text-[8px] md:text-[9px] text-amber-500 font-mono uppercase tracking-widest font-bold">
+                    <div className="absolute top-3 right-3 md:top-4 md:right-4 glass-effect px-3 py-1.5 md:px-4 md:py-2 rounded-lg md:rounded-xl border border-[#f6a30e]/30 z-10">
+                      <span className="text-[8px] md:text-[9px] text-[#f6a30e] font-mono uppercase tracking-widest font-bold">
                         {project.category}
                       </span>
                     </div>
@@ -210,7 +206,7 @@ const ProjectsPage = () => {
                   {/* Content Section */}
                   <div className="space-y-3 md:space-y-4 flex-grow flex flex-col">
                     <div>
-                      <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-amber-500 transition-colors duration-300 mb-2 md:mb-3">
+                      <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#f6a30e] transition-colors duration-300 mb-2 md:mb-3">
                         {project.name}
                       </h3>
                       <p className="text-zinc-500 text-xs md:text-sm leading-relaxed">
@@ -223,7 +219,7 @@ const ProjectsPage = () => {
                       {project.tech.map((t, i) => (
                         <span
                           key={i}
-                          className="text-[8px] md:text-[9px] uppercase tracking-widest font-bold text-zinc-400 border border-white/10 px-3 py-1.5 md:px-4 md:py-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] hover:border-amber-500/30 hover:text-amber-500 transition-all cursor-default"
+                          className="text-[8px] md:text-[9px] uppercase tracking-widest font-bold text-zinc-400 border border-white/10 px-3 py-1.5 md:px-4 md:py-2 rounded-lg bg-white/[0.03] hover:text-[#f6a30e] transition-colors cursor-default"
                         >
                           {t}
                         </span>
@@ -243,7 +239,7 @@ const ProjectsPage = () => {
             transition={{ delay: 0.5 }}
           >
             <div className="inline-flex items-center gap-3 glass-effect px-6 py-3 rounded-2xl">
-              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
+              <span className="h-2 w-2 rounded-full bg-[#f6a30e] animate-pulse"></span>
               <p className="text-zinc-600 text-xs uppercase tracking-[0.5em] font-bold">
                 More projects coming soon
               </p>

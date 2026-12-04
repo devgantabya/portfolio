@@ -10,7 +10,7 @@ const Footer = () => {
     <footer className="bg-[#030303] relative overflow-hidden">
       
       {/* Background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#f6a30e]/5 blur-[120px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-8 py-16 relative z-10">
 
@@ -32,15 +32,13 @@ const Footer = () => {
             className="flex items-center gap-6"
           >
             
-            <motion.button
+            <button
               onClick={scrollToTop}
-              className="h-10 w-10 rounded-xl glass-effect border border-white/10 flex items-center justify-center text-zinc-400 hover:border-amber-500 hover:text-amber-500 hover:bg-amber-500/10 transition-all"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.95 }}
+              className="group h-10 w-10 rounded-xl glass-effect border border-white/10 flex items-center justify-center text-zinc-400 hover:text-[#f6a30e] hover:bg-[#f6a30e]/10 transition-colors"
               aria-label="Scroll to top"
             >
-              <FaArrowUp size={16} />
-            </motion.button>
+              <FaArrowUp className="group-hover:-translate-y-0.5 transition-transform duration-300" size={16} />
+            </button>
           </motion.div>
         </div>
       </div>

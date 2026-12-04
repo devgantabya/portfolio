@@ -10,7 +10,7 @@ const GithubContributions = () => {
       className="bg-[#050505] py-24 relative overflow-hidden"
     >
       {/* Background glow */}
-      <div className="absolute bottom-1/2 left-0 w-64 h-64 bg-amber-500/5 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/2 left-0 w-64 h-64 bg-[#f6a30e]/5 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-8 relative z-10">
         {/* Header */}
@@ -21,8 +21,8 @@ const GithubContributions = () => {
             viewport={{ once: true }}
             className="flex items-center gap-4 mb-4"
           >
-            <span className="h-px w-8 bg-amber-500" />
-            <span className="uppercase tracking-[0.4em] text-[10px] font-bold text-amber-500">
+            <span className="h-px w-8 bg-[#f6a30e]" />
+            <span className="uppercase tracking-[0.4em] text-[10px] font-bold text-[#f6a30e]">
               Open Source
             </span>
           </motion.div>
@@ -45,7 +45,7 @@ const GithubContributions = () => {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 hover:border-amber-500/30 transition-all duration-500"
+          className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 transition-colors duration-500"
         >
           <div className="flex justify-center overflow-x-auto">
             <GitHubCalendar
@@ -88,31 +88,18 @@ const GithubContributions = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="group relative bg-white/[0.02] border border-white/5 rounded-2xl p-8 hover:border-amber-500/30 transition-all duration-500"
+              className="group relative bg-white/[0.02] border border-white/5 rounded-2xl p-8"
             >
-              <div className="text-amber-500 mb-4">{item.icon}</div>
+              <div className="text-[#f6a30e] mb-4">{item.icon}</div>
 
-              <h3 className="text-xl font-bold text-white group-hover:text-amber-500 transition-colors mb-2">
+              <h3 className="text-xl font-bold text-white md:group-hover:text-[#f6a30e] transition-colors mb-2">
                 {item.title}
               </h3>
 
               <p className="text-zinc-500 text-sm">{item.desc}</p>
-
-              {/* bottom glow line */}
-              <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-amber-500 group-hover:w-full transition-all duration-500" />
             </motion.a>
           ))}
         </div>
-
-        {/* Bottom Note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="text-center mt-16 text-zinc-600 text-[10px] uppercase tracking-[0.4em]"
-        >
-          Open-source work and consistent development activity
-        </motion.p>
       </div>
     </section>
   );

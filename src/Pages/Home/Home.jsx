@@ -1,4 +1,5 @@
 import Banner from "./../../Components/Banner/Banner";
+import Devtrop from "./../../Components/Devtrop/Devtrop";
 import About from "./../../Components/About/About";
 import Experience from "./../../Components/Experience/Experience";
 import Skills from "./../../Components/Skills/Skills";
@@ -12,6 +13,7 @@ const Home = () => {
   return (
     <div>
       <Banner />
+      <Devtrop />
       <About />
       <Experience />
       <Skills />

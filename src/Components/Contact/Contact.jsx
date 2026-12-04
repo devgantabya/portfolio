@@ -1,30 +1,52 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import {
   FaGithub,
   FaLinkedin,
   FaWhatsapp,
   FaMapMarkerAlt,
   FaEnvelope,
-  FaPaperPlane,
 } from "react-icons/fa";
+import { FiArrowRight } from "react-icons/fi";
+
+// Validation Schema
+const contactSchema = z.object({
+  from_name: z.string().min(2, "Name must be at least 2 characters").max(50, "Name is too long"),
+  from_email: z.string().email("Please enter a valid email address"),
+  message: z.string().min(10, "Message must be at least 10 characters").max(500, "Message is too long"),
+});
 
 const Contact = () => {
-  const form = useRef();
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(contactSchema),
+    mode: "onChange", // Validate on change
+  });
+
+  const onSubmit = (data) => {
     setLoading(true);
     
     // Send email to you (the owner)
     emailjs
-      .sendForm(
+      .send(
         "service_tnf9mfq",
         "template_1qdf3ln",
-        form.current,
+        {
+          from_name: data.from_name,
+          from_email: data.from_email,
+          message: data.message,
+        },
         "upXGS-lxr3vSwew5l"
       )
       .then(
@@ -32,10 +54,10 @@ const Contact = () => {
           
           // Send auto-reply to the user
           const formData = {
-            to_name: form.current.from_name.value,
-            to_email: form.current.from_email.value,
+            to_name: data.from_name,
+            to_email: data.from_email,
             from_name: "Gantabya Kumar Bayda",
-            original_message: form.current.message.value,
+            original_message: data.message,
           };
 
           // Send auto-reply email using emailjs.send
@@ -59,7 +81,7 @@ const Contact = () => {
             type: "success",
             message: "Message sent successfully! Check your email (including spam/junk folder) for confirmation.",
           });
-          form.current.reset();
+          reset();
           setLoading(false);
           setTimeout(() => setStatus(null), 5000);
         },
@@ -81,7 +103,7 @@ const Contact = () => {
       className="bg-[#030303] py-24 relative overflow-hidden"
     >
       {/* Enhanced background effects */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/10 blur-[150px] rounded-full pointer-events-none animate-pulse" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#f6a30e]/10 blur-[150px] rounded-full pointer-events-none animate-pulse" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-8 relative z-10">
@@ -89,8 +111,8 @@ const Contact = () => {
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
           <div className="max-w-2xl">
             <div className="flex items-center gap-4 mb-6">
-              <span className="h-px w-12 bg-gradient-to-r from-amber-500 to-transparent" />
-              <span className="uppercase tracking-[0.4em] text-[10px] font-bold text-amber-500">
+              <span className="h-px w-12 bg-gradient-to-r from-[#f6a30e] to-transparent" />
+              <span className="uppercase tracking-[0.4em] text-[10px] font-bold text-[#f6a30e]">
                 Contact
               </span>
             </div>
@@ -111,15 +133,14 @@ const Contact = () => {
           >
             <div>
               <h3 className="text-white text-[11px] uppercase tracking-[0.3em] font-bold mb-8 flex items-center gap-3">
-                <span className="h-px w-6 bg-amber-500"></span>
+                <span className="h-px w-6 bg-[#f6a30e]"></span>
                 Contact Details
               </h3>
               <div className="space-y-6">
-                <motion.div 
+                <div 
                   className="flex items-center gap-4 group cursor-pointer"
-                  whileHover={{ x: 5 }}
                 >
-                  <div className="h-14 w-14 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-black transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.4)]">
+                  <div className="h-14 w-14 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-[#f6a30e] transition-colors duration-300">
                     <FaEnvelope size={20} />
                   </div>
                   <div>
@@ -130,13 +151,12 @@ const Contact = () => {
                       gantabyakumarbayda@gmail.com
                     </p>
                   </div>
-                </motion.div>
+                </div>
 
-                <motion.div 
+                <div 
                   className="flex items-center gap-4 group cursor-pointer"
-                  whileHover={{ x: 5 }}
                 >
-                  <div className="h-14 w-14 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-black transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.4)]">
+                  <div className="h-14 w-14 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-[#f6a30e] transition-colors duration-300">
                     <FaWhatsapp size={20} />
                   </div>
                   <div>
@@ -145,13 +165,12 @@ const Contact = () => {
                     </p>
                     <p className="text-zinc-200 text-sm font-medium">+880 1405346891</p>
                   </div>
-                </motion.div>
+                </div>
 
-                <motion.div 
+                <div 
                   className="flex items-center gap-4 group cursor-pointer"
-                  whileHover={{ x: 5 }}
                 >
-                  <div className="h-14 w-14 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-black transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.4)]">
+                  <div className="h-14 w-14 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-[#f6a30e] transition-colors duration-300">
                     <FaMapMarkerAlt size={20} />
                   </div>
                   <div>
@@ -160,13 +179,13 @@ const Contact = () => {
                     </p>
                     <p className="text-zinc-200 text-sm font-medium">Khulna, Bangladesh</p>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
 
             <div className="pt-8 border-t border-white/5">
               <h3 className="text-white text-[11px] uppercase tracking-[0.3em] font-bold mb-6 flex items-center gap-3">
-                <span className="h-px w-6 bg-amber-500"></span>
+                <span className="h-px w-6 bg-[#f6a30e]"></span>
                 Social Links
               </h3>
               <div className="flex gap-4">
@@ -180,17 +199,15 @@ const Contact = () => {
                     link: "https://www.linkedin.com/in/devgantabya/",
                   },
                 ].map((social, i) => (
-                  <motion.a
+                  <a
                     key={i}
                     href={social.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="h-12 w-12 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-zinc-400 hover:border-amber-500 hover:text-amber-500 hover:bg-amber-500/10 transition-all"
-                    whileHover={{ y: -5, scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
+                    className="h-12 w-12 rounded-2xl glass-effect border border-white/10 flex items-center justify-center text-zinc-400 hover:text-[#f6a30e] hover:bg-[#f6a30e]/10 transition-colors"
                   >
                     {social.icon}
-                  </motion.a>
+                  </a>
                 ))}
               </div>
             </div>
@@ -201,69 +218,84 @@ const Contact = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass-effect border-2 border-white/5 rounded-3xl p-8 md:p-12 backdrop-blur-sm hover:border-amber-500/20 transition-all duration-500"
+            className="glass-effect border-2 border-white/5 rounded-3xl p-8 md:p-12 backdrop-blur-sm transition-colors duration-500"
           >
             <form
-              ref={form}
-              onSubmit={sendEmail}
+              onSubmit={handleSubmit(onSubmit)}
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 flex items-center gap-2">
-                  <span className="h-px w-3 bg-amber-500"></span>
+                  <span className="h-px w-3 bg-[#f6a30e]"></span>
                   Name
                 </label>
                 <input
                   type="text"
-                  name="from_name"
-                  required
+                  {...register("from_name")}
                   placeholder="Enter your name"
-                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border-2 border-white/10 text-white focus:border-amber-500 focus:outline-none transition-all placeholder:text-zinc-700 hover:border-white/20"
+                  className={`w-full px-6 py-4 rounded-2xl bg-white/5 border-2 ${
+                    errors.from_name ? "border-red-500" : "border-white/10"
+                  } text-white focus:border-[#f6a30e] focus:outline-none transition-colors placeholder:text-zinc-700`}
                 />
+                {errors.from_name && (
+                  <p className="text-red-500 text-xs mt-1 ml-1 font-medium">
+                    {errors.from_name.message}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 flex items-center gap-2">
-                  <span className="h-px w-3 bg-amber-500"></span>
+                  <span className="h-px w-3 bg-[#f6a30e]"></span>
                   Email
                 </label>
                 <input
                   type="email"
-                  name="from_email"
-                  required
+                  {...register("from_email")}
                   placeholder="example@gmail.com"
-                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border-2 border-white/10 text-white focus:border-amber-500 focus:outline-none transition-all placeholder:text-zinc-700 hover:border-white/20"
+                  className={`w-full px-6 py-4 rounded-2xl bg-white/5 border-2 ${
+                    errors.from_email ? "border-red-500" : "border-white/10"
+                  } text-white focus:border-[#f6a30e] focus:outline-none transition-colors placeholder:text-zinc-700`}
                 />
+                {errors.from_email && (
+                  <p className="text-red-500 text-xs mt-1 ml-1 font-medium">
+                    {errors.from_email.message}
+                  </p>
+                )}
               </div>
 
               <div className="md:col-span-2 space-y-2">
                 <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 flex items-center gap-2">
-                  <span className="h-px w-3 bg-amber-500"></span>
+                  <span className="h-px w-3 bg-[#f6a30e]"></span>
                   Message
                 </label>
                 <textarea
                   rows="5"
-                  name="message"
-                  required
+                  {...register("message")}
                   placeholder="How can I help you?"
-                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border-2 border-white/10 text-white focus:border-amber-500 focus:outline-none transition-all resize-none placeholder:text-zinc-700 hover:border-white/20"
+                  className={`w-full px-6 py-4 rounded-2xl bg-white/5 border-2 ${
+                    errors.message ? "border-red-500" : "border-white/10"
+                  } text-white focus:border-[#f6a30e] focus:outline-none transition-colors resize-none placeholder:text-zinc-700`}
                 ></textarea>
+                {errors.message && (
+                  <p className="text-red-500 text-xs mt-1 ml-1 font-medium">
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
 
               <div className="md:col-span-2 flex flex-col items-center gap-4 mt-4">
-                <motion.button
+                <button
                   type="submit"
                   disabled={loading}
-                  className="group w-full py-5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-black uppercase tracking-[0.3em] text-xs rounded-2xl transition-all disabled:opacity-50 flex items-center justify-center gap-3 hover:shadow-[0_0_40px_rgba(245,158,11,0.5)] overflow-hidden relative"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  className="group w-full py-5 bg-gradient-to-r from-[#f6a30e] to-[#f6a30e] hover:from-[#f6a30e] hover:to-[#f6a30e] text-black font-black uppercase tracking-[0.3em] text-xs rounded-2xl transition-colors disabled:opacity-50 flex items-center justify-center gap-3 overflow-hidden relative"
                 >
                   <span className="relative z-10">
                     {loading ? "Sending..." : "Send Discovery Message"}
                   </span>
-                  <FaPaperPlane className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                  <FiArrowRight className="relative z-10 group-hover:translate-x-1 transition-transform duration-300" size={18} />
                   <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-                </motion.button>
+                </button>
 
                 {status && (
                   <motion.p

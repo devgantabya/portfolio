@@ -71,7 +71,7 @@ const Navbar = () => {
           className="flex items-center gap-3 group cursor-pointer"
         >
           <div className="relative">
-            <div className="h-10 w-10 rounded-full border-2 border-amber-500 overflow-hidden bg-zinc-900 group-hover:border-white transition-colors">
+            <div className="h-10 w-10 rounded-full border-2 border-[#f6a30e] overflow-hidden bg-zinc-900 transition-colors">
               <img
                 src={myImage}
                 alt="Profile"
@@ -84,7 +84,7 @@ const Navbar = () => {
             <span className="text-sm font-black uppercase tracking-widest text-white leading-none">
               Gantabya
             </span>
-            <span className="text-[9px] uppercase tracking-[0.2em] text-amber-500 font-bold">
+            <span className="text-[9px] uppercase tracking-[0.2em] text-[#f6a30e] font-bold">
               Open for roles
             </span>
           </div>
@@ -98,13 +98,13 @@ const Navbar = () => {
                 onClick={() => scrollToSection(item.id)}
                 className={`relative text-[11px] font-bold uppercase tracking-[0.25em] transition-all duration-300 ${
                   activeSection === item.id
-                    ? "text-amber-500"
-                    : "text-zinc-400 hover:text-white"
+                    ? "text-[#f6a30e]"
+                    : "text-zinc-400 md:hover:text-white"
                 }`}
               >
                 {item.name}
                 <span
-                  className={`absolute -bottom-1 left-0 h-[1.5px] bg-amber-500 transition-all duration-300 ${
+                  className={`absolute -bottom-1 left-0 h-[1.5px] bg-[#f6a30e] transition-all duration-300 ${
                     activeSection === item.id ? "w-full" : "w-0"
                   }`}
                 />
@@ -126,7 +126,7 @@ const Navbar = () => {
               key={item.id}
               onClick={() => scrollToSection(item.id)}
               className={`text-sm font-bold uppercase tracking-[0.3em] ${
-                activeSection === item.id ? "text-amber-500" : "text-zinc-500"
+                activeSection === item.id ? "text-[#f6a30e]" : "text-zinc-500"
               }`}
             >
               {item.name}
