@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import myImage from "../../assets/profilee.png";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
+import GalaxyStars from "./GalaxyStars";
 
 const roles = [
   "Full-Stack Developer",
@@ -42,21 +43,10 @@ const Banner = () => {
       id="home"
       className="relative min-h-screen flex items-center bg-[#070707] overflow-hidden"
     >
-      {/* Enhanced background effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#f6a30e]/5 via-transparent to-transparent" />
-      <div className="absolute top-20 right-20 w-96 h-96 bg-[#f6a30e]/10 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-purple-500/5 rounded-full blur-[100px]" />
-      
-      {/* Animated grid pattern */}
-      <div className="absolute inset-0 opacity-[0.02]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `linear-gradient(rgba(245, 158, 11, 0.1) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(245, 158, 11, 0.1) 1px, transparent 1px)`,
-          backgroundSize: '50px 50px'
-        }}></div>
-      </div>
+      {/* Three.js Galaxy/Stars Background */}
+      <GalaxyStars />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full grid md:grid-cols-2 gap-16 items-center z-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full grid md:grid-cols-2 gap-16 items-center z-10" style={{ zIndex: 10 }}>
         {/* Left Content */}
         <div className="text-center md:text-left space-y-8">
           <motion.div
@@ -159,125 +149,45 @@ const Banner = () => {
           </motion.div>
         </div>
 
-        {/* Right Image - Vibrant Rounded Square */}
+        {/* Right Image - Animated Gradient Border */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex justify-center md:justify-end"
+          className="flex justify-center md:justify-end items-start mt-8"
         >
           <div className="relative w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[420px] lg:h-[420px]">
-            {/* Vibrant multi-layered glow effects */}
-            <motion.div 
-              animate={{ 
-                scale: [1, 1.05, 1],
-                opacity: [0.6, 0.8, 0.6]
-              }}
-              transition={{
-                duration: 4,
-                ease: "easeInOut",
-                repeat: Infinity,
-              }}
-              className="absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-r from-blue-500 via-purple-500 to-[#f6a30e]"
-            ></motion.div>
-            
-            <motion.div
-              animate={{ 
-                scale: [1, 1.08, 1],
-                opacity: [0.7, 0.9, 0.7]
-              }}
-              transition={{
-                duration: 3,
-                ease: "easeInOut",
-                repeat: Infinity,
-                delay: 0.5
-              }}
-              className="absolute inset-8 rounded-3xl blur-2xl bg-gradient-to-br from-[#f6a30e] via-[#f6a30e] to-pink-500"
-            ></motion.div>
-
-            {/* Animated gradient border with rotation */}
-            <motion.div
-              animate={{ 
-                rotate: [0, 360],
-              }}
-              transition={{
-                duration: 8,
-                ease: "linear",
-                repeat: Infinity,
-              }}
-              className="absolute inset-0 rounded-3xl p-[3px]"
+            {/* Animated gradient border - stationary with color loop */}
+            <div 
+              className="absolute inset-0 rounded-3xl p-[4px] shadow-2xl"
               style={{
-                background: "conic-gradient(from 0deg, #3b82f6, #8b5cf6, #f59e0b, #ef4444, #ec4899, #3b82f6)",
+                background: 'linear-gradient(90deg, #f6a30e, #ef4444, #8b5cf6, #3b82f6, #10b981, #f6a30e)',
+                backgroundSize: '400% 100%',
+                animation: 'gradientShift 5s ease-in-out infinite'
               }}
             >
-              <div className="w-full h-full rounded-3xl bg-zinc-900"></div>
-            </motion.div>
-
-            {/* Pulsing inner glow */}
-            <motion.div
-              animate={{ 
-                opacity: [0.4, 0.8, 0.4],
-                scale: [0.98, 1, 0.98]
-              }}
-              transition={{
-                duration: 2.5,
-                ease: "easeInOut",
-                repeat: Infinity,
-              }}
-              className="absolute inset-2 rounded-3xl bg-gradient-to-br from-[#f6a30e]/30 via-purple-500/30 to-blue-500/30 blur-md"
-            ></motion.div>
-
-            {/* Inner image container */}
-            <div className="absolute inset-[10px] rounded-3xl bg-gradient-to-br from-zinc-900 via-black to-zinc-900 p-2 flex items-center justify-center shadow-2xl">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-900">
+              <style>{`
+                @keyframes gradientShift {
+                  0%, 100% {
+                    background-position: 0% 50%;
+                  }
+                  50% {
+                    background-position: 100% 50%;
+                  }
+                }
+              `}</style>
+              
+              {/* Inner container with image */}
+              <div className="w-full h-full rounded-3xl bg-zinc-900 overflow-hidden">
                 <img
                   src={myImage}
                   alt="Gantabya"
                   className="w-full h-full object-cover"
                 />
-                
-                {/* Animated shimmer overlay */}
-                <motion.div 
-                  animate={{
-                    x: ["-100%", "200%"]
-                  }}
-                  transition={{
-                    duration: 3,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                    repeatDelay: 1
-                  }}
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
-                ></motion.div>
-                
-                {/* Vibrant overlay gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#f6a30e]/10 via-transparent to-purple-500/10"></div>
               </div>
             </div>
 
-            {/* Animated corner accents */}
-            <motion.div 
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-6 left-6 w-8 h-8 border-t-3 border-l-3 border-[#f6a30e] rounded-tl-xl"
-            ></motion.div>
-            <motion.div 
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute top-6 right-6 w-8 h-8 border-t-3 border-r-3 border-purple-400 rounded-tr-xl"
-            ></motion.div>
-            <motion.div 
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-6 left-6 w-8 h-8 border-b-3 border-l-3 border-blue-400 rounded-bl-xl"
-            ></motion.div>
-            <motion.div 
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-              className="absolute bottom-6 right-6 w-8 h-8 border-b-3 border-r-3 border-pink-400 rounded-br-xl"
-            ></motion.div>
-
-            {/* Energetic floating particles */}
+            {/* Energetic floating particles/bubbles */}
             <motion.div
               animate={{ 
                 y: [0, -15, 0],
@@ -286,7 +196,7 @@ const Banner = () => {
                 scale: [1, 1.2, 1]
               }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-4 -right-4 w-4 h-4 rounded-full bg-[#f6a30e] shadow-lg shadow-#f6a30e]/50"
+              className="absolute -top-4 -right-4 w-4 h-4 rounded-full bg-[#f6a30e] shadow-lg shadow-[#f6a30e]/50"
             ></motion.div>
             <motion.div
               animate={{ 
